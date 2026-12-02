@@ -1,0 +1,38 @@
+{
+  "project_shape": "fullstack",
+  "language": "Go + JavaScript",
+  "runtime": "Go >=1.23 and a modern browser",
+  "platforms": [
+    "linux"
+  ],
+  "source_extensions": [
+    ".go",
+    ".js"
+  ],
+  "testing": "deferred",
+  "build_command": "mkdir -p build && CGO_ENABLED=0 go build -o build/workbench ./cmd/workbench",
+  "start_command": "./build/workbench -addr 127.0.0.1:8080",
+  "default_port": 8080,
+  "workflow_checks": [
+    {
+      "workflow_id": "phase",
+      "command": "./build/workbench -check phase"
+    },
+    {
+      "workflow_id": "conservation",
+      "command": "./build/workbench -check conservation"
+    },
+    {
+      "workflow_id": "observer",
+      "command": "./build/workbench -check observer"
+    },
+    {
+      "workflow_id": "export",
+      "command": "./build/workbench -check export"
+    },
+    {
+      "workflow_id": "invalid",
+      "command": "./build/workbench -check invalid"
+    }
+  ]
+}

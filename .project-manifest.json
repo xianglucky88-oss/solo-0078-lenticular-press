@@ -1,0 +1,186 @@
+{
+  "name": "solo-0078-lenticular-press",
+  "product_title": "柱镜光栅印样台",
+  "project_shape": "fullstack",
+  "modules": [
+    {
+      "id": "internal/lens/coverage.go",
+      "path": "internal/lens/coverage.go",
+      "symbols": [
+        "areaBefore",
+        "coverage"
+      ]
+    },
+    {
+      "id": "internal/lens/dpi.go",
+      "path": "internal/lens/dpi.go",
+      "symbols": [
+        "physicalPrint"
+      ]
+    },
+    {
+      "id": "internal/lens/encode.go",
+      "path": "internal/lens/encode.go",
+      "symbols": [
+        "encode"
+      ]
+    },
+    {
+      "id": "internal/lens/images.go",
+      "path": "internal/lens/images.go",
+      "symbols": [
+        "readImages"
+      ]
+    },
+    {
+      "id": "internal/lens/interlace.go",
+      "path": "internal/lens/interlace.go",
+      "symbols": [
+        "weave"
+      ]
+    },
+    {
+      "id": "internal/lens/layout.go",
+      "path": "internal/lens/layout.go",
+      "symbols": [
+        "validate"
+      ]
+    },
+    {
+      "id": "internal/lens/metrics.go",
+      "path": "internal/lens/metrics.go",
+      "symbols": [
+        "metrics",
+        "record"
+      ]
+    },
+    {
+      "id": "internal/lens/phase.go",
+      "path": "internal/lens/phase.go",
+      "symbols": [
+        "edges",
+        "physical"
+      ]
+    },
+    {
+      "id": "internal/lens/process.go",
+      "path": "internal/lens/process.go",
+      "symbols": [
+        "Process"
+      ]
+    },
+    {
+      "id": "internal/lens/proof.go",
+      "path": "internal/lens/proof.go",
+      "symbols": [
+        "proofRow"
+      ]
+    }
+  ],
+  "workflows": [
+    {
+      "id": "phase",
+      "name": "建立印刷柱镜光栅",
+      "entry": "编辑 DPI、LPI、斜角和印样位相",
+      "success": "同一实体位相循环得到同一印样",
+      "failure": "忽略斜角或累积取整会破坏周期",
+      "verification": "./build/workbench -check phase",
+      "steps": [
+        "internal/lens/layout.go (validate)",
+        "internal/lens/phase.go (physical)",
+        "internal/lens/coverage.go (coverage)",
+        "internal/lens/interlace.go (weave)"
+      ],
+      "module_ids": [
+        "internal/lens/layout.go",
+        "internal/lens/phase.go",
+        "internal/lens/coverage.go",
+        "internal/lens/interlace.go"
+      ]
+    },
+    {
+      "id": "conservation",
+      "name": "计算像素视图占比",
+      "entry": "查看印样和光窗的各视图份额",
+      "success": "每个像素实际相交份额守恒",
+      "failure": "负面积或漏算使各视图占比和不为 1",
+      "verification": "./build/workbench -check conservation",
+      "steps": [
+        "internal/lens/phase.go (edges)",
+        "internal/lens/coverage.go (areaBefore)",
+        "internal/lens/interlace.go (weave)",
+        "internal/lens/metrics.go (metrics)"
+      ],
+      "module_ids": [
+        "internal/lens/phase.go",
+        "internal/lens/coverage.go",
+        "internal/lens/interlace.go",
+        "internal/lens/metrics.go"
+      ]
+    },
+    {
+      "id": "observer",
+      "name": "复核观察位相",
+      "entry": "切换查看视图或移动观察位相",
+      "success": "光窗、观察校样及串扰变化而印样相同",
+      "failure": "用观察偏移重做周期会篡改打印印样",
+      "verification": "./build/workbench -check observer",
+      "steps": [
+        "internal/lens/proof.go (proofRow)",
+        "internal/lens/coverage.go (coverage)",
+        "internal/lens/metrics.go (record)",
+        "internal/lens/process.go (Process)"
+      ],
+      "module_ids": [
+        "internal/lens/proof.go",
+        "internal/lens/coverage.go",
+        "internal/lens/metrics.go",
+        "internal/lens/process.go"
+      ]
+    },
+    {
+      "id": "export",
+      "name": "下载带 DPI 的印样",
+      "entry": "点击下载印样",
+      "success": "文件是可解码 PNG 且物理密度为指定 DPI",
+      "failure": "丢失物理密度会误报印样尺寸",
+      "verification": "./build/workbench -check export",
+      "steps": [
+        "internal/lens/process.go (Process)",
+        "internal/lens/encode.go (encode)",
+        "internal/lens/dpi.go (physicalPrint)"
+      ],
+      "module_ids": [
+        "internal/lens/process.go",
+        "internal/lens/encode.go",
+        "internal/lens/dpi.go"
+      ]
+    },
+    {
+      "id": "invalid",
+      "name": "拒绝无有效印样的输入",
+      "entry": "导入多视图项目",
+      "success": "尺寸、名称与实体节距一致才可生成",
+      "failure": "不一致的图像尺寸或无效光栅参数无法生成",
+      "verification": "./build/workbench -check invalid",
+      "steps": [
+        "internal/lens/images.go (readImages)",
+        "internal/lens/layout.go (validate)",
+        "internal/lens/process.go (Process)"
+      ],
+      "module_ids": [
+        "internal/lens/images.go",
+        "internal/lens/layout.go",
+        "internal/lens/process.go"
+      ]
+    }
+  ],
+  "complexity": {
+    "mechanisms": [
+      "physical_coordinate_grid",
+      "analytical_area_coverage",
+      "linear_light_blending",
+      "physical_export"
+    ]
+  }
+}
