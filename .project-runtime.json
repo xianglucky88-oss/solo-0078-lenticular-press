@@ -33,6 +33,14 @@
     {
       "workflow_id": "invalid",
       "command": "./build/workbench -check invalid"
+    },
+    {
+      "workflow_id": "diagnosis-joint-inference",
+      "command": "./build/workbench -check diagnosis-joint-inference"
+    },
+    {
+      "workflow_id": "diagnosis-evidence-conflict",
+      "command": "./build/workbench -check diagnosis-evidence-conflict"
     }
   ]
 }

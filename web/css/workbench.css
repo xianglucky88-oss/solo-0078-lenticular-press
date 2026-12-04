@@ -16,3 +16,12 @@ dd { margin:0; font-variant-numeric:tabular-nums; }
 .viewer { min-width:0; }
 .viewer .actions { margin-bottom:.65rem; }
 @media(max-width:860px){ main { grid-template-columns:1fr; } section { order:2; } header { align-items:start; flex-direction:column; } }
+.diagnosis { margin-top:2rem; }
+.diagnosis .hint { color:#4c6358; font-size:.92rem; }
+.diagnosis textarea { min-height:11rem; }
+#diag-readout { margin:.8rem 0; }
+#diag-categories table { width:100%; border-collapse:collapse; font-size:.9rem; }
+#diag-categories th,#diag-categories td { border:1px solid var(--line); padding:.35rem .5rem; text-align:left; }
+.verdict { font-weight:650; }
+.verdict[data-level="error"] { color:var(--error); }
+.verdict[data-level="warn"] { color:#8a6d1f; }

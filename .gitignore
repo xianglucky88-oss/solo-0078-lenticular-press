@@ -3,6 +3,7 @@
 /bin/
 /dist/
 /out/
+/.toolchain/
 /workbench
 *.exe
 *.test

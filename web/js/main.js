@@ -3,6 +3,7 @@ import { show } from './planes.js';
 import { drawMetrics } from './readout.js';
 import { bindObserver, updateControls } from './observer.js';
 import { bytes,save } from './file.js';
+import './diagnosis.js';
 const panel=document.querySelector('#layer');
 let report;
 const render=(out,input)=>{

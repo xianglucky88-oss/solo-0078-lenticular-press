@@ -9,7 +9,8 @@ import (
 )
 
 func main() {
-	if err := webkit.Run(os.Args[1:], product.Routes()); err != nil {
+	groups, checks := webkit.Multi(product.Routes(), product.DiagnosisRoutes())
+	if err := webkit.Run(os.Args[1:], groups, checks); err != nil {
 		fmt.Fprintln(os.Stderr, err)
 		os.Exit(1)
 	}

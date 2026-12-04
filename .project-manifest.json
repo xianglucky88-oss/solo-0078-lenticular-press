@@ -75,6 +75,49 @@
       "symbols": [
         "proofRow"
       ]
+    },
+    {
+      "id": "internal/diagnosis/validate.go",
+      "path": "internal/diagnosis/validate.go",
+      "symbols": [
+        "validate"
+      ]
+    },
+    {
+      "id": "internal/diagnosis/math.go",
+      "path": "internal/diagnosis/math.go",
+      "symbols": [
+        "wrap1",
+        "wrapDistance",
+        "arcIntervals",
+        "intersectArc",
+        "feasibleOffset",
+        "rulerScaleInterval"
+      ]
+    },
+    {
+      "id": "internal/diagnosis/search.go",
+      "path": "internal/diagnosis/search.go",
+      "symbols": [
+        "beatIntervals",
+        "mergeBStates",
+        "pitchAt",
+        "pitchBounds",
+        "categoryCode"
+      ]
+    },
+    {
+      "id": "internal/diagnosis/diagnose.go",
+      "path": "internal/diagnosis/diagnose.go",
+      "symbols": [
+        "Diagnose",
+        "categoryBands",
+        "probe",
+        "firstPitch",
+        "pitchEnvelope",
+        "buildParams",
+        "rulerRows"
+      ]
     }
   ],
   "workflows": [
@@ -173,6 +216,44 @@
         "internal/lens/layout.go",
         "internal/lens/process.go"
       ]
+    },
+    {
+      "id": "diagnosis-joint-inference",
+      "name": "诊断平直竖柱试印",
+      "entry": "在竖柱试条上录入定位尺与相位实测",
+      "success": "全部实测被同一组缩放、柱距与初始偏移解释",
+      "failure": "忽略跨整圈或零接缝会误判证据冲突",
+      "verification": "./build/workbench -check diagnosis-joint-inference",
+      "steps": [
+        "internal/diagnosis/validate.go (validate)",
+        "internal/diagnosis/math.go (rulerScaleInterval, feasibleOffset)",
+        "internal/diagnosis/search.go (beatIntervals, categoryCode)",
+        "internal/diagnosis/diagnose.go (Diagnose, buildParams)"
+      ],
+      "module_ids": [
+        "internal/diagnosis/validate.go",
+        "internal/diagnosis/math.go",
+        "internal/diagnosis/search.go",
+        "internal/diagnosis/diagnose.go"
+      ]
+    },
+    {
+      "id": "diagnosis-evidence-conflict",
+      "name": "识别整圈与跨零读数",
+      "entry": "远距同相、第三点跨零的试条，再改坏第三点",
+      "success": "远距点补整圈、跨零点合格；改坏后判证据冲突",
+      "failure": "把可由整圈解释的读数误判为冲突，或漏掉真正不相容",
+      "verification": "./build/workbench -check diagnosis-evidence-conflict",
+      "steps": [
+        "internal/diagnosis/math.go (arcIntervals, intersectArc)",
+        "internal/diagnosis/search.go (beatIntervals)",
+        "internal/diagnosis/diagnose.go (Diagnose)"
+      ],
+      "module_ids": [
+        "internal/diagnosis/math.go",
+        "internal/diagnosis/search.go",
+        "internal/diagnosis/diagnose.go"
+      ]
     }
   ],
   "complexity": {
@@ -180,7 +261,8 @@
       "physical_coordinate_grid",
       "analytical_area_coverage",
       "linear_light_blending",
-      "physical_export"
+      "physical_export",
+      "modular_phase_interval_propagation"
     ]
   }
 }
