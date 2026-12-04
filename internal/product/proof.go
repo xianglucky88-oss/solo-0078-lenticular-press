@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"image/png"
 	"local/lenticular-press/internal/lens"
+	"local/lenticular-press/internal/middle"
 	"local/lenticular-press/internal/webkit"
 	"math"
 )
@@ -91,6 +92,25 @@ func checks() map[string]webkit.Check {
 			in := sample()
 			in.LPI = 400
 			return p.Call("POST", endpoint, in, nil, 422)
+		},
+		"middle": func(p webkit.Probe) error {
+			order, err := middle.DefaultOrder()
+			if err != nil {
+				return err
+			}
+			report, err := middle.Verify(order)
+			if err != nil {
+				return err
+			}
+			if !report.Pass {
+				for _, check := range report.Checks {
+					if !check.OK {
+						return fmt.Errorf("middle：%s：%s", check.Name, check.Detail)
+					}
+				}
+				return fmt.Errorf("middle 验收未通过")
+			}
+			return nil
 		},
 	}
 }

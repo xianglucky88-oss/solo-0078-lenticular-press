@@ -1,0 +1,380 @@
+{
+  "pass": true,
+  "pair_count": 37032,
+  "subsamples_per_axis": 16,
+  "max_coverage_conservation_error": 0,
+  "probes": [
+    {
+      "name": "pillar_edge_mixed_pixel",
+      "x": 96,
+      "y": 80,
+      "coverage": {
+        "x": 96,
+        "y": 80,
+        "both_confirmed": 0.5,
+        "left_only": 0.5,
+        "right_only": 0,
+        "pending_gap": 0,
+        "surface_area": {
+          "pillar": 0.5,
+          "textured_background": 0.5
+        }
+      },
+      "pixel_rgb": [
+        134,
+        97,
+        142
+      ],
+      "expected_rgb": [
+        134,
+        97,
+        142
+      ],
+      "checks": [
+        {
+          "name": "pillar_area_half",
+          "ok": true,
+          "detail": "actual=0.500000000 want=0.500000000",
+          "actual": 0.5,
+          "want": 0.5
+        },
+        {
+          "name": "left_background_area_half",
+          "ok": true,
+          "detail": "actual=0.500000000 want=0.500000000",
+          "actual": 0.5,
+          "want": 0.5
+        },
+        {
+          "name": "no_pending_at_pillar_edge",
+          "ok": true,
+          "detail": "actual=0.000000000 want=0.000000000"
+        },
+        {
+          "name": "area_blended_color",
+          "ok": true,
+          "detail": "actual=[134 97 142] expected=[134 97 142]"
+        },
+        {
+          "name": "pillar_surface_area",
+          "ok": true,
+          "detail": "0.500000",
+          "actual": 0.5,
+          "want": 0.5
+        },
+        {
+          "name": "background_surface_area",
+          "ok": true,
+          "detail": "0.500000",
+          "actual": 0.5,
+          "want": 0.5
+        }
+      ]
+    },
+    {
+      "name": "black_adjacent_partial_gap",
+      "x": 115,
+      "y": 80,
+      "coverage": {
+        "x": 115,
+        "y": 80,
+        "both_confirmed": 0.5,
+        "left_only": 0,
+        "right_only": 0,
+        "pending_gap": 0.5,
+        "surface_area": {
+          "true_black": 0.5
+        }
+      },
+      "pixel_rgb": [
+        188,
+        0,
+        188
+      ],
+      "expected_rgb": [
+        188,
+        0,
+        188
+      ],
+      "checks": [
+        {
+          "name": "true_black_area_half",
+          "ok": true,
+          "detail": "actual=0.500000000 want=0.500000000",
+          "actual": 0.5,
+          "want": 0.5
+        },
+        {
+          "name": "partial_pending_area_half",
+          "ok": true,
+          "detail": "actual=0.500000000 want=0.500000000",
+          "actual": 0.5,
+          "want": 0.5
+        },
+        {
+          "name": "partial_gap_not_black",
+          "ok": true,
+          "detail": "pixel=[188 0 188]; magenta marker remains in partial pixel"
+        },
+        {
+          "name": "partial_gap_color_model",
+          "ok": true,
+          "detail": "actual=[188 0 188] expected=[188 0 188]"
+        }
+      ]
+    },
+    {
+      "name": "full_pending_gap",
+      "x": 120,
+      "y": 80,
+      "coverage": {
+        "x": 120,
+        "y": 80,
+        "both_confirmed": 0,
+        "left_only": 0,
+        "right_only": 0,
+        "pending_gap": 1
+      },
+      "pixel_rgb": [
+        255,
+        0,
+        255
+      ],
+      "expected_rgb": [
+        255,
+        0,
+        255
+      ],
+      "checks": [
+        {
+          "name": "full_pending",
+          "ok": true,
+          "detail": "actual=1.000000000 want=1.000000000",
+          "actual": 1,
+          "want": 1
+        },
+        {
+          "name": "gap_marker_color",
+          "ok": true,
+          "detail": "pixel=[255 0 255]"
+        }
+      ]
+    },
+    {
+      "name": "gap_right_edge_partial",
+      "x": 127,
+      "y": 80,
+      "coverage": {
+        "x": 127,
+        "y": 80,
+        "both_confirmed": 0.5,
+        "left_only": 0,
+        "right_only": 0,
+        "pending_gap": 0.5,
+        "surface_area": {
+          "textured_background": 0.5
+        }
+      },
+      "pixel_rgb": [
+        194,
+        66,
+        200
+      ],
+      "expected_rgb": [
+        0,
+        0,
+        0
+      ],
+      "checks": [
+        {
+          "name": "right_edge_pending_half",
+          "ok": true,
+          "detail": "actual=0.500000000 want=0.500000000",
+          "actual": 0.5,
+          "want": 0.5
+        },
+        {
+          "name": "right_edge_known_half",
+          "ok": true,
+          "detail": "actual=0.500000000 want=0.500000000",
+          "actual": 0.5,
+          "want": 0.5
+        },
+        {
+          "name": "right_edge_marker_visible",
+          "ok": true,
+          "detail": "pixel=[194 66 200]"
+        }
+      ]
+    },
+    {
+      "name": "left_only_surface",
+      "x": 97,
+      "y": 44,
+      "coverage": {
+        "x": 97,
+        "y": 44,
+        "both_confirmed": 0,
+        "left_only": 1,
+        "right_only": 0,
+        "pending_gap": 0,
+        "surface_area": {
+          "left_only_plaque": 1
+        }
+      },
+      "pixel_rgb": [
+        244,
+        178,
+        48
+      ],
+      "expected_rgb": [
+        244,
+        178,
+        48
+      ],
+      "checks": [
+        {
+          "name": "left_only_full_pixel",
+          "ok": true,
+          "detail": "actual=1.000000000 want=1.000000000",
+          "actual": 1,
+          "want": 1
+        },
+        {
+          "name": "no_cross_view_blend",
+          "ok": true,
+          "detail": "actual=0.000000000 want=0.000000000"
+        },
+        {
+          "name": "retain_left_color",
+          "ok": true,
+          "detail": "actual=[244 178 48] left=[244 178 48]"
+        }
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "name": "coverage-conservation",
+      "ok": true,
+      "detail": "max |both+left+right+pending-1| = 0"
+    },
+    {
+      "name": "confirmed-pairs-exist",
+      "ok": true,
+      "detail": "37032 explicit same-surface pixel pairs",
+      "actual": 37032,
+      "want": 1000
+    },
+    {
+      "name": "pillar_area_half",
+      "ok": true,
+      "detail": "actual=0.500000000 want=0.500000000",
+      "actual": 0.5,
+      "want": 0.5
+    },
+    {
+      "name": "left_background_area_half",
+      "ok": true,
+      "detail": "actual=0.500000000 want=0.500000000",
+      "actual": 0.5,
+      "want": 0.5
+    },
+    {
+      "name": "no_pending_at_pillar_edge",
+      "ok": true,
+      "detail": "actual=0.000000000 want=0.000000000"
+    },
+    {
+      "name": "area_blended_color",
+      "ok": true,
+      "detail": "actual=[134 97 142] expected=[134 97 142]"
+    },
+    {
+      "name": "pillar_surface_area",
+      "ok": true,
+      "detail": "0.500000",
+      "actual": 0.5,
+      "want": 0.5
+    },
+    {
+      "name": "background_surface_area",
+      "ok": true,
+      "detail": "0.500000",
+      "actual": 0.5,
+      "want": 0.5
+    },
+    {
+      "name": "true_black_area_half",
+      "ok": true,
+      "detail": "actual=0.500000000 want=0.500000000",
+      "actual": 0.5,
+      "want": 0.5
+    },
+    {
+      "name": "partial_pending_area_half",
+      "ok": true,
+      "detail": "actual=0.500000000 want=0.500000000",
+      "actual": 0.5,
+      "want": 0.5
+    },
+    {
+      "name": "partial_gap_not_black",
+      "ok": true,
+      "detail": "pixel=[188 0 188]; magenta marker remains in partial pixel"
+    },
+    {
+      "name": "partial_gap_color_model",
+      "ok": true,
+      "detail": "actual=[188 0 188] expected=[188 0 188]"
+    },
+    {
+      "name": "full_pending",
+      "ok": true,
+      "detail": "actual=1.000000000 want=1.000000000",
+      "actual": 1,
+      "want": 1
+    },
+    {
+      "name": "gap_marker_color",
+      "ok": true,
+      "detail": "pixel=[255 0 255]"
+    },
+    {
+      "name": "right_edge_pending_half",
+      "ok": true,
+      "detail": "actual=0.500000000 want=0.500000000",
+      "actual": 0.5,
+      "want": 0.5
+    },
+    {
+      "name": "right_edge_known_half",
+      "ok": true,
+      "detail": "actual=0.500000000 want=0.500000000",
+      "actual": 0.5,
+      "want": 0.5
+    },
+    {
+      "name": "right_edge_marker_visible",
+      "ok": true,
+      "detail": "pixel=[194 66 200]"
+    },
+    {
+      "name": "left_only_full_pixel",
+      "ok": true,
+      "detail": "actual=1.000000000 want=1.000000000",
+      "actual": 1,
+      "want": 1
+    },
+    {
+      "name": "no_cross_view_blend",
+      "ok": true,
+      "detail": "actual=0.000000000 want=0.000000000"
+    },
+    {
+      "name": "retain_left_color",
+      "ok": true,
+      "detail": "actual=[244 178 48] left=[244 178 48]"
+    }
+  ]
+}

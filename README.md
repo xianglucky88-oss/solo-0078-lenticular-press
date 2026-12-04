@@ -28,3 +28,15 @@ mkdir -p build && CGO_ENABLED=0 go build -o build/workbench ./cmd/workbench
 ```
 
 `-check` 也接受单个工作流名。检查通过生产 HTTP 入口，使用内置确定性数据。详细规则和工作流见 `PROJECT_SPEC.md`。独立测试套件留待后续维护。
+
+## 中间视角补全与柱镜核对
+
+`cmd/middleview` 实现两侧原片、同标尺深度、带符号水平视差和确认像素对驱动的中间视角补全。它使用 16×16 等面积子样本处理分数边缘，按显式像素对在线性光上按比例过渡，单侧证据保留该侧颜色，无法确认的面积输出待补标记，并把补出视角送回原有物理视槽流水线。
+
+```sh
+go build -o build/middleview ./cmd/middleview
+./build/middleview -check
+./build/middleview -out output/middle-view
+```
+
+默认内置题目要求的立柱遮挡纹理背景核对单（含分数边缘、单侧可见表面、真实黑色和紧邻黑色的部分待补缺口），产物与 `verification_report.json` 写入 `output/middle-view/`。`./build/workbench -check all` 也包含 `middle` 验收检查。
