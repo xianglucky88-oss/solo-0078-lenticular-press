@@ -14,15 +14,17 @@ type Routes struct {
 	Checks    map[string]Check
 }
 
-func makeHandler(routes Routes) http.Handler {
+func makeHandler(all []Routes) http.Handler {
 	mux := http.NewServeMux()
 	mux.Handle("GET /", http.FileServerFS(web.Assets))
-	mux.HandleFunc("GET "+routes.Path+"/sample", func(w http.ResponseWriter, r *http.Request) {
-		JSON(w, http.StatusOK, routes.Sample())
-	})
-	mux.HandleFunc("POST "+routes.Path, func(w http.ResponseWriter, r *http.Request) {
-		r.Body = http.MaxBytesReader(w, r.Body, routes.BodyLimit)
-		routes.Work(w, r)
-	})
+	for _, routes := range all {
+		mux.HandleFunc("GET "+routes.Path+"/sample", func(w http.ResponseWriter, r *http.Request) {
+			JSON(w, http.StatusOK, routes.Sample())
+		})
+		mux.HandleFunc("POST "+routes.Path, func(w http.ResponseWriter, r *http.Request) {
+			r.Body = http.MaxBytesReader(w, r.Body, routes.BodyLimit)
+			routes.Work(w, r)
+		})
+	}
 	return securityHeaders(mux)
 }

@@ -12,6 +12,8 @@
 
 柱镜方向与密度建立连续光栅。按每个像素与视图区相交的面积分配源视图，在 sRGB 对应的线性光值上叠加。观察校样使用指定视窗，其位置改变校样、采光率和串扰，不改打印印样。
 
+视带排版在一柱（一个相位周期）内为各视图选择边界：视序固定，边界只可从工单候选中选，视图不得越过本身相位范围，也不得挤占邻带。核验用实际 DPI 与斜角，在每条测量行上沿行方向取一个完整相位周期，要求该视图占有的全像素数达到指定数量，且其观察窗（首选边界决定的固定观察几何，不随排版移动）内成品贡献达标。全部测量行共同满足的组合中取移动总量最小者，持平依输入边界次序；无可排组合时保留旧样（首选边界），并指出导致无法排版的视带与测量行。
+
 ## 工作流
 
 | 工作流 | 操作 | 成功表现 | 异常或反例 | 检查名 |
@@ -21,12 +23,13 @@
 | 复核观察位相 | 切换查看视图或移动观察位相 | 光窗、观察校样及串扰变化而印样相同 | 用观察偏移重做周期会篡改打印印样 | `observer` |
 | 下载带 DPI 的印样 | 点击下载印样 | 文件是可解码 PNG 且物理密度为指定 DPI | 丢失物理密度会误报印样尺寸 | `export` |
 | 拒绝无有效印样的输入 | 导入多视图项目 | 尺寸、名称与实体节距一致才可生成 | 不一致的图像尺寸或无效光栅参数无法生成 | `invalid` |
+| 排版一柱内视带边界 | 提交首选边界、可移候选与测量行 | 所有测量行共同满足且移动总量最小 | 窄带斜切无全像素、两行要求相反时指出视带与行并保留旧样 | `bands` |
 
 ## 模块与边界
 
 `cmd/workbench` 启动进程。`internal/webkit` 负责 HTTP 协议、请求大小限制和检查入口。`internal/product` 负责 JSON 输入、调用领域逻辑和输出。`web/js` 负责表单、图形或播放控件和导出交互。
 
-- `internal/lens/coverage.go` 提供 `areaBefore`、`coverage`。
+- `internal/lens/coverage.go` 提供 `areaBefore`、`coverage`、`bandWeight`。
 - `internal/lens/dpi.go` 提供 `physicalPrint`。
 - `internal/lens/encode.go` 提供 `encode`。
 - `internal/lens/images.go` 提供 `readImages`。
@@ -34,6 +37,7 @@
 - `internal/lens/layout.go` 提供 `validate`。
 - `internal/lens/metrics.go` 提供 `metrics`、`record`。
 - `internal/lens/phase.go` 提供 `edges`、`physical`。
+- `internal/lens/plan.go` 提供 `Plan`。
 - `internal/lens/process.go` 提供 `Process`。
 - `internal/lens/proof.go` 提供 `proofRow`。
 

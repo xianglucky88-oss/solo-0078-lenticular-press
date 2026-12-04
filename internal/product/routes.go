@@ -8,7 +8,10 @@ import (
 
 const endpoint = "/api/lenticular-press"
 
-func Routes() webkit.Routes {
+func Routes() []webkit.Routes {
+	return []webkit.Routes{pressRoute(), bandsRoute()}
+}
+func pressRoute() webkit.Routes {
 	return webkit.Routes{Path: endpoint, BodyLimit: 20 << 20, Sample: func() any { return sample() }, Work: work, Checks: checks()}
 }
 func work(w http.ResponseWriter, r *http.Request) {

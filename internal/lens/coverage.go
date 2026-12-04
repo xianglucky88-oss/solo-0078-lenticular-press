@@ -41,3 +41,16 @@ func coverage(p lattice, x, y int, shift float64) Weights {
 	}
 	return out
 }
+
+// bandWeight 计算像素落在相位条带 [lo, hi)（按柱镜周期重复）内的面积份额。
+func bandWeight(p lattice, x, y int, lo, hi float64) float64 {
+	start, a, b := p.edges(x, y, 0)
+	out := 0.0
+	from := int(math.Floor(start))
+	to := int(math.Ceil(start + a + b))
+	for period := from; period < to; period++ {
+		k := float64(period)
+		out += max(0, areaBefore(hi+k-start, a, b)-areaBefore(lo+k-start, a, b))
+	}
+	return out
+}

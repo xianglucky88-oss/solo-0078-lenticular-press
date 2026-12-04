@@ -21,6 +21,12 @@ mkdir -p build && CGO_ENABLED=0 go build -o build/workbench ./cmd/workbench
 
 通过 `GET /api/lenticular-press/sample` 获取内置项目 JSON。将同结构的 JSON 提交到 `POST /api/lenticular-press` 可得到工作流结果或可读错误。服务默认仅监听本机。浏览器前端使用 HTML、CSS 和原生 JavaScript 模块。
 
+## 视带排版工单
+
+展览样片观察角密集时，`POST /api/lenticular-press/bands` 接受一柱内视带排版工单：`dpi`、`lpi`、`slant`、`phase` 为实际印刷参数；`views` 按固定视序给出各视图的 `low`/`high` 相位范围、每条测量行至少占有的全像素数 `full` 与观察窗内成品贡献下限 `contrib`；`bounds` 给出相邻视图之间边界的首选位置 `prefer` 与工单允许选择的候选 `candidates`（单候选即固定边界）；`rows` 为斜边上的测量行。`GET /api/lenticular-press/bands/sample` 获取内置工单。
+
+结果 `ok` 为真时 `bounds` 是移动总量最小的排法（持平依输入边界次序），`rows` 给出各测量行实测；为假时保留旧样（首选边界），`conflicts` 指出导致无法排版的视带与测量行。
+
 ## 运行检查
 
 ```sh

@@ -9,7 +9,7 @@ import (
 )
 
 func main() {
-	if err := webkit.Run(os.Args[1:], product.Routes()); err != nil {
+	if err := webkit.Run(os.Args[1:], product.Routes()...); err != nil {
 		fmt.Fprintln(os.Stderr, err)
 		os.Exit(1)
 	}

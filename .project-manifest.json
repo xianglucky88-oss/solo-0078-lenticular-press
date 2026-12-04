@@ -8,7 +8,8 @@
       "path": "internal/lens/coverage.go",
       "symbols": [
         "areaBefore",
-        "coverage"
+        "coverage",
+        "bandWeight"
       ]
     },
     {
@@ -60,6 +61,17 @@
       "symbols": [
         "edges",
         "physical"
+      ]
+    },
+    {
+      "id": "internal/lens/plan.go",
+      "path": "internal/lens/plan.go",
+      "symbols": [
+        "Plan",
+        "validateOrder",
+        "measureView",
+        "diagnose",
+        "orderConflicts"
       ]
     },
     {
@@ -173,6 +185,25 @@
         "internal/lens/layout.go",
         "internal/lens/process.go"
       ]
+    },
+    {
+      "id": "bands",
+      "name": "排版一柱内视带边界",
+      "entry": "提交首选边界、可移候选与测量行",
+      "success": "所有测量行共同满足且移动总量最小",
+      "failure": "窄带斜切无全像素、两行要求相反时指出视带与行并保留旧样",
+      "verification": "./build/workbench -check bands",
+      "steps": [
+        "internal/lens/plan.go (validateOrder)",
+        "internal/lens/phase.go (physical)",
+        "internal/lens/coverage.go (bandWeight)",
+        "internal/lens/plan.go (Plan)"
+      ],
+      "module_ids": [
+        "internal/lens/plan.go",
+        "internal/lens/phase.go",
+        "internal/lens/coverage.go"
+      ]
     }
   ],
   "complexity": {
@@ -180,7 +211,8 @@
       "physical_coordinate_grid",
       "analytical_area_coverage",
       "linear_light_blending",
-      "physical_export"
+      "physical_export",
+      "band_boundary_planning"
     ]
   }
 }
