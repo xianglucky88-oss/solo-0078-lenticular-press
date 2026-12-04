@@ -1,0 +1,558 @@
+{
+  "work_order_id": "WO-A-FAR-BEST",
+  "title": "核对件A：左右眼最佳处远离",
+  "model_convention": {
+    "coordinate": "s 为双眼连线中点（脚印中心）沿站位线的横向坐标，与小窗 x_mm 同轴同方向",
+    "eye_positions_mm": {
+      "L": "s - eye_spacing/2",
+      "R": "s + eye_spacing/2"
+    },
+    "angle_deg": "atan2(x_window - x_eye, viewing_distance)，相对展板法线",
+    "calibration": "分段线性插值 theta_deg -> u_mm；标定范围外按不合格处理",
+    "metrics": "T=目标源图响应透过量；C=(非目标源透过+半柱漏光)/总透过",
+    "tolerance_rule": "端点误差 eps=6mm：阈值边界两侧各 eps 的带为待查带；名义合格段内缩 eps 得保证可签段；段宽<=2eps 时整段待查"
+  },
+  "parameters": {
+    "viewing_distance_mm": 700.0,
+    "eye_spacing_mm": 64.0,
+    "standing_segment_mm": [
+      -300.0,
+      300.0
+    ],
+    "endpoint_error_mm": 6.0,
+    "min_transmittance": 0.6,
+    "max_crosstalk": 0.3,
+    "scan_step_mm": 0.2
+  },
+  "sources": [
+    {
+      "id": "SRC_L",
+      "name": "左眼应看源图（立体左视图）"
+    },
+    {
+      "id": "SRC_R",
+      "name": "右眼应看源图（立体右视图）"
+    }
+  ],
+  "eye_sources": {
+    "L": "SRC_L",
+    "R": "SRC_R"
+  },
+  "windows": [
+    {
+      "window_id": "W-L1",
+      "side": "left",
+      "x_mm": -190.0,
+      "eye_sources": {
+        "L": "SRC_L",
+        "R": "SRC_R"
+      },
+      "calib_nodes": [
+        {
+          "theta_deg": -40.0,
+          "u_mm": -1.27424
+        },
+        {
+          "theta_deg": -32.0,
+          "u_mm": -1.05026
+        },
+        {
+          "theta_deg": -24.0,
+          "u_mm": -0.73464
+        },
+        {
+          "theta_deg": -12.0,
+          "u_mm": -0.12378
+        },
+        {
+          "theta_deg": 0.0,
+          "u_mm": 0.48709
+        },
+        {
+          "theta_deg": 12.0,
+          "u_mm": 1.09795
+        },
+        {
+          "theta_deg": 24.0,
+          "u_mm": 1.70882
+        },
+        {
+          "theta_deg": 32.0,
+          "u_mm": 2.02443
+        },
+        {
+          "theta_deg": 40.0,
+          "u_mm": 2.24842
+        }
+      ],
+      "period_mm": null,
+      "edge_leak": null
+    },
+    {
+      "window_id": "W-L2",
+      "side": "left",
+      "x_mm": -70.0,
+      "eye_sources": {
+        "L": "SRC_L",
+        "R": "SRC_R"
+      },
+      "calib_nodes": [
+        {
+          "theta_deg": -40.0,
+          "u_mm": -1.76966
+        },
+        {
+          "theta_deg": -32.0,
+          "u_mm": -1.54568
+        },
+        {
+          "theta_deg": -24.0,
+          "u_mm": -1.23006
+        },
+        {
+          "theta_deg": -12.0,
+          "u_mm": -0.6192
+        },
+        {
+          "theta_deg": 0.0,
+          "u_mm": -0.00833
+        },
+        {
+          "theta_deg": 12.0,
+          "u_mm": 0.60253
+        },
+        {
+          "theta_deg": 24.0,
+          "u_mm": 1.2134
+        },
+        {
+          "theta_deg": 32.0,
+          "u_mm": 1.52901
+        },
+        {
+          "theta_deg": 40.0,
+          "u_mm": 1.75299
+        }
+      ],
+      "period_mm": null,
+      "edge_leak": null
+    },
+    {
+      "window_id": "W-R1",
+      "side": "right",
+      "x_mm": 70.0,
+      "eye_sources": {
+        "L": "SRC_L",
+        "R": "SRC_R"
+      },
+      "calib_nodes": [
+        {
+          "theta_deg": -40.0,
+          "u_mm": -2.34507
+        },
+        {
+          "theta_deg": -32.0,
+          "u_mm": -2.12109
+        },
+        {
+          "theta_deg": -24.0,
+          "u_mm": -1.80548
+        },
+        {
+          "theta_deg": -12.0,
+          "u_mm": -1.19461
+        },
+        {
+          "theta_deg": 0.0,
+          "u_mm": -0.58375
+        },
+        {
+          "theta_deg": 12.0,
+          "u_mm": 0.02712
+        },
+        {
+          "theta_deg": 24.0,
+          "u_mm": 0.63799
+        },
+        {
+          "theta_deg": 32.0,
+          "u_mm": 0.9536
+        },
+        {
+          "theta_deg": 40.0,
+          "u_mm": 1.17758
+        }
+      ],
+      "period_mm": null,
+      "edge_leak": null
+    },
+    {
+      "window_id": "W-R2",
+      "side": "right",
+      "x_mm": 190.0,
+      "eye_sources": {
+        "L": "SRC_L",
+        "R": "SRC_R"
+      },
+      "calib_nodes": [
+        {
+          "theta_deg": -40.0,
+          "u_mm": -2.80592
+        },
+        {
+          "theta_deg": -32.0,
+          "u_mm": -2.58193
+        },
+        {
+          "theta_deg": -24.0,
+          "u_mm": -2.26632
+        },
+        {
+          "theta_deg": -12.0,
+          "u_mm": -1.65545
+        },
+        {
+          "theta_deg": 0.0,
+          "u_mm": -1.04459
+        },
+        {
+          "theta_deg": 12.0,
+          "u_mm": -0.43372
+        },
+        {
+          "theta_deg": 24.0,
+          "u_mm": 0.17714
+        },
+        {
+          "theta_deg": 32.0,
+          "u_mm": 0.49276
+        },
+        {
+          "theta_deg": 40.0,
+          "u_mm": 0.71674
+        }
+      ],
+      "period_mm": null,
+      "edge_leak": null
+    }
+  ],
+  "eye_best": {
+    "L": {
+      "s_mm": -39.9994,
+      "worst_target_T": 0.98
+    },
+    "R": {
+      "s_mm": 155.8156,
+      "worst_target_T": 0.97771
+    },
+    "separation_mm": 195.815
+  },
+  "roots": [
+    {
+      "s_mm": -266.72823057,
+      "eye": "L",
+      "window_id": "W-R2",
+      "metric": "transmittance",
+      "actual": 0.6,
+      "threshold": 0.6,
+      "at_calib_edge": false
+    },
+    {
+      "s_mm": -191.594674893,
+      "eye": "L",
+      "window_id": "W-R1",
+      "metric": "transmittance",
+      "actual": 0.6,
+      "threshold": 0.6,
+      "at_calib_edge": false
+    },
+    {
+      "s_mm": -179.790360387,
+      "eye": "L",
+      "window_id": "W-L2",
+      "metric": "transmittance",
+      "actual": 0.6,
+      "threshold": 0.6,
+      "at_calib_edge": false
+    },
+    {
+      "s_mm": -179.002021315,
+      "eye": "L",
+      "window_id": "W-L1",
+      "metric": "transmittance",
+      "actual": 0.6,
+      "threshold": 0.6,
+      "at_calib_edge": false
+    },
+    {
+      "s_mm": 19.361723971,
+      "eye": "R",
+      "window_id": "W-L2",
+      "metric": "transmittance",
+      "actual": 0.6,
+      "threshold": 0.6,
+      "at_calib_edge": false
+    },
+    {
+      "s_mm": 20.063562805,
+      "eye": "R",
+      "window_id": "W-R1",
+      "metric": "transmittance",
+      "actual": 0.6,
+      "threshold": 0.6,
+      "at_calib_edge": false
+    },
+    {
+      "s_mm": 24.777493718,
+      "eye": "R",
+      "window_id": "W-L2",
+      "metric": "crosstalk",
+      "actual": 0.3,
+      "threshold": 0.3,
+      "at_calib_edge": false
+    },
+    {
+      "s_mm": 25.31689303,
+      "eye": "R",
+      "window_id": "W-R1",
+      "metric": "crosstalk",
+      "actual": 0.3,
+      "threshold": 0.3,
+      "at_calib_edge": false
+    },
+    {
+      "s_mm": 26.81877543,
+      "eye": "R",
+      "window_id": "W-L1",
+      "metric": "transmittance",
+      "actual": 0.6,
+      "threshold": 0.6,
+      "at_calib_edge": false
+    },
+    {
+      "s_mm": 28.002459184,
+      "eye": "R",
+      "window_id": "W-R2",
+      "metric": "transmittance",
+      "actual": 0.6,
+      "threshold": 0.6,
+      "at_calib_edge": false
+    },
+    {
+      "s_mm": 32.749019722,
+      "eye": "R",
+      "window_id": "W-L1",
+      "metric": "crosstalk",
+      "actual": 0.3,
+      "threshold": 0.3,
+      "at_calib_edge": false
+    },
+    {
+      "s_mm": 33.426890361,
+      "eye": "R",
+      "window_id": "W-R2",
+      "metric": "crosstalk",
+      "actual": 0.3,
+      "threshold": 0.3,
+      "at_calib_edge": false
+    },
+    {
+      "s_mm": 73.51091656,
+      "eye": "L",
+      "window_id": "W-L2",
+      "metric": "crosstalk",
+      "actual": 0.3,
+      "threshold": 0.3,
+      "at_calib_edge": false
+    },
+    {
+      "s_mm": 74.467848652,
+      "eye": "L",
+      "window_id": "W-R1",
+      "metric": "crosstalk",
+      "actual": 0.3,
+      "threshold": 0.3,
+      "at_calib_edge": false
+    },
+    {
+      "s_mm": 78.901501939,
+      "eye": "L",
+      "window_id": "W-L2",
+      "metric": "transmittance",
+      "actual": 0.6,
+      "threshold": 0.6,
+      "at_calib_edge": false
+    },
+    {
+      "s_mm": 79.72531294,
+      "eye": "L",
+      "window_id": "W-R1",
+      "metric": "transmittance",
+      "actual": 0.6,
+      "threshold": 0.6,
+      "at_calib_edge": false
+    },
+    {
+      "s_mm": 80.073666855,
+      "eye": "L",
+      "window_id": "W-L1",
+      "metric": "crosstalk",
+      "actual": 0.3,
+      "threshold": 0.3,
+      "at_calib_edge": false
+    },
+    {
+      "s_mm": 82.060513214,
+      "eye": "L",
+      "window_id": "W-R2",
+      "metric": "crosstalk",
+      "actual": 0.3,
+      "threshold": 0.3,
+      "at_calib_edge": false
+    },
+    {
+      "s_mm": 85.94701864,
+      "eye": "L",
+      "window_id": "W-L1",
+      "metric": "transmittance",
+      "actual": 0.6,
+      "threshold": 0.6,
+      "at_calib_edge": false
+    },
+    {
+      "s_mm": 87.513083089,
+      "eye": "L",
+      "window_id": "W-R2",
+      "metric": "transmittance",
+      "actual": 0.6,
+      "threshold": 0.6,
+      "at_calib_edge": false
+    },
+    {
+      "s_mm": 285.388211965,
+      "eye": "R",
+      "window_id": "W-R1",
+      "metric": "transmittance",
+      "actual": 0.6,
+      "threshold": 0.6,
+      "at_calib_edge": false
+    },
+    {
+      "s_mm": 286.615313812,
+      "eye": "R",
+      "window_id": "W-R2",
+      "metric": "transmittance",
+      "actual": 0.6,
+      "threshold": 0.6,
+      "at_calib_edge": false
+    }
+  ],
+  "segments": [
+    {
+      "seg_id": "S1",
+      "start_mm": 33.42689,
+      "end_mm": 73.510917,
+      "width_mm": 40.084026,
+      "start_kind": "threshold",
+      "end_kind": "threshold",
+      "start_limits": [
+        {
+          "eye": "R",
+          "window_id": "W-R2",
+          "side": "right",
+          "metric": "crosstalk",
+          "actual": 0.3000000000048018,
+          "threshold": 0.3,
+          "margin": -4.8018256038062646e-12,
+          "theta_deg": 10.090806406844411,
+          "u_mm": -0.5309090908542462,
+          "target_src": "SRC_R",
+          "leak": 0.0
+        }
+      ],
+      "end_limits": [
+        {
+          "eye": "L",
+          "window_id": "W-L2",
+          "side": "left",
+          "metric": "crosstalk",
+          "actual": 0.2999999999858594,
+          "threshold": 0.3,
+          "margin": 1.4140577597743231e-11,
+          "theta_deg": -9.051239886912695,
+          "u_mm": -0.4690909091431965,
+          "target_src": "SRC_L",
+          "leak": 0.0
+        }
+      ],
+      "start_root_records": [
+        {
+          "s_mm": 33.426890361,
+          "eye": "R",
+          "window_id": "W-R2",
+          "metric": "crosstalk",
+          "actual": 0.3,
+          "threshold": 0.3,
+          "at_calib_edge": false
+        }
+      ],
+      "end_root_records": [
+        {
+          "s_mm": 73.51091656,
+          "eye": "L",
+          "window_id": "W-L2",
+          "metric": "crosstalk",
+          "actual": 0.3,
+          "threshold": 0.3,
+          "at_calib_edge": false
+        }
+      ],
+      "verdict": "firm",
+      "certified_start_mm": 39.42689,
+      "certified_end_mm": 67.510917,
+      "certified_width_mm": 28.084026,
+      "pending_zones": [
+        {
+          "boundary": "start",
+          "from_mm": 33.42689,
+          "to_mm": 39.42689,
+          "reason": "左端阈值边界 ±6mm 端点误差带跨越合格/不合格，合格与未知不可区分，报待查",
+          "limit": {
+            "eye": "R",
+            "window_id": "W-R2",
+            "side": "right",
+            "metric": "crosstalk",
+            "actual": 0.3000000000048018,
+            "threshold": 0.3,
+            "margin": -4.8018256038062646e-12,
+            "theta_deg": 10.090806406844411,
+            "u_mm": -0.5309090908542462,
+            "target_src": "SRC_R",
+            "leak": 0.0
+          }
+        },
+        {
+          "boundary": "end",
+          "from_mm": 67.510917,
+          "to_mm": 73.510917,
+          "reason": "右端阈值边界 ±6mm 端点误差带跨越合格/不合格，合格与未知不可区分，报待查",
+          "limit": {
+            "eye": "L",
+            "window_id": "W-L2",
+            "side": "left",
+            "metric": "crosstalk",
+            "actual": 0.2999999999858594,
+            "threshold": 0.3,
+            "margin": 1.4140577597743231e-11,
+            "theta_deg": -9.051239886912695,
+            "u_mm": -0.4690909091431965,
+            "target_src": "SRC_L",
+            "leak": 0.0
+          }
+        }
+      ],
+      "peak_margin": 0.228642
+    }
+  ],
+  "any_pass": true
+}
