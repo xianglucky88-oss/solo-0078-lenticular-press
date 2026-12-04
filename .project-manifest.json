@@ -75,6 +75,54 @@
       "symbols": [
         "proofRow"
       ]
+    },
+    {
+      "id": "internal/calib/geometry.go",
+      "path": "internal/calib/geometry.go",
+      "symbols": [
+        "areaBefore",
+        "SegmentCoefficients",
+        "JointViewSegment",
+        "PixelSegmentMass"
+      ]
+    },
+    {
+      "id": "internal/calib/lp.go",
+      "path": "internal/calib/lp.go",
+      "symbols": [
+        "solveMin",
+        "linearRange",
+        "ratioRange",
+        "feasiblePoint"
+      ]
+    },
+    {
+      "id": "internal/calib/analyze.go",
+      "path": "internal/calib/analyze.go",
+      "symbols": [
+        "Analyze",
+        "evaluateProof",
+        "validateRequest"
+      ]
+    },
+    {
+      "id": "internal/calib/sample.go",
+      "path": "internal/calib/sample.go",
+      "symbols": [
+        "SampleRequest",
+        "LeaveLeftOutRequest",
+        "ConflictRequest",
+        "NoLightRequest"
+      ]
+    },
+    {
+      "id": "internal/product/calibration.go",
+      "path": "internal/product/calibration.go",
+      "symbols": [
+        "calibrate",
+        "calibrationChecks",
+        "assertCoefficient"
+      ]
     }
   ],
   "workflows": [
@@ -173,6 +221,28 @@
         "internal/lens/layout.go",
         "internal/lens/process.go"
       ]
+    },
+    {
+      "id": "calibration",
+      "name": "实测响应校准与颜色交付判定",
+      "entry": "载入校准工单样例并运行分析，或执行去掉左侧试条的留一实验",
+      "success": "四条规定试条的连续坐标面积系数精确；完整工单全部保留响应下总光为正且颜色在误差内，交付确定颜色校样；去左条后灰图仍可确认而红蓝两翼出现不可确认区域",
+      "failure": "跨缝/像素内切分被取整或同像素两部分被当重合；留出证据未被保留；响应不确定仍交付；冲突或无光未反馈",
+      "verification": "./build/workbench -check calibration",
+      "steps": [
+        "internal/calib/geometry.go (SegmentCoefficients/JointViewSegment)",
+        "internal/calib/lp.go (linearRange/ratioRange)",
+        "internal/calib/analyze.go (Analyze/evaluateProof)",
+        "internal/calib/sample.go (SampleRequest/LeaveLeftOutRequest)",
+        "internal/product/calibration.go (calibrationChecks)"
+      ],
+      "module_ids": [
+        "internal/calib/geometry.go",
+        "internal/calib/lp.go",
+        "internal/calib/analyze.go",
+        "internal/calib/sample.go",
+        "internal/product/calibration.go"
+      ]
     }
   ],
   "complexity": {
@@ -180,7 +250,9 @@
       "physical_coordinate_grid",
       "analytical_area_coverage",
       "linear_light_blending",
-      "physical_export"
+      "physical_export",
+      "set_membership_lp_calibration",
+      "fractional_color_range_propagation"
     ]
   }
 }

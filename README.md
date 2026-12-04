@@ -21,10 +21,22 @@ mkdir -p build && CGO_ENABLED=0 go build -o build/workbench ./cmd/workbench
 
 通过 `GET /api/lenticular-press/sample` 获取内置项目 JSON。将同结构的 JSON 提交到 `POST /api/lenticular-press` 可得到工作流结果或可读错误。服务默认仅监听本机。浏览器前端使用 HTML、CSS 和原生 JavaScript 模块。
 
+## 实测响应校准
+
+换供应商后同规格柱镜名义光窗两侧漏光且左右不等。工作台底部“实测响应校准”面板用试条的亮带相位区间、已知线性反射亮度、测窗位置与实测误差，按像素内连续相位面积（跨柱接缝连续）标定工单分段透过率的可行范围，经独立留出试条保留全部满足实测的响应，并为同规格印样给出各视图线性光贡献、总透光范围、按总光归一的颜色范围与交付判定（可交付 / 无光 / 响应不唯一影响校样 / 证据冲突），同时输出观察校样、归一前净亮度图和区域确认图。
+
+```sh
+curl -s http://127.0.0.1:8080/api/lenticular-press/calibration-sample   # 内置校准工单
+curl -s -X POST http://127.0.0.1:8080/api/lenticular-press/calibrate \
+  -H 'Content-Type: application/json' --data @calibration-order.json
+```
+
+内置工单包含两条分别只覆盖左/右单侧的拟合亮带、一条跨柱同时照亮左翼与中窗的拟合亮带，以及只检验左翼+中窗合计与右翼的留出试条；“留一实验：去掉左侧单侧试条”按钮可复现灰图仍可确认、红蓝分两翼印样出现不可确认区域。校准不改变送印印样，实际送印图仍由原稿物理视条决定。
+
 ## 运行检查
 
 ```sh
 ./build/workbench -check all
 ```
 
-`-check` 也接受单个工作流名。检查通过生产 HTTP 入口，使用内置确定性数据。详细规则和工作流见 `PROJECT_SPEC.md`。独立测试套件留待后续维护。
+`-check` 也接受单个工作流名（`phase`、`conservation`、`observer`、`export`、`invalid`、`calibration`、`calibration-invalid`）。检查通过生产 HTTP 入口，使用内置确定性数据。详细规则和工作流见 `PROJECT_SPEC.md`。`go test ./...` 运行校准几何与 LP 的单元/交叉验证。独立测试套件留待后续维护。

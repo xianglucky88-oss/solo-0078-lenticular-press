@@ -6,10 +6,38 @@
 <title>柱镜光栅印样台</title>
 <link rel="stylesheet" href="/css/core.css">
 <link rel="stylesheet" href="/css/workbench.css">
+<link rel="stylesheet" href="/css/calibration.css">
 <script type="module" src="/js/main.js"></script>
 </head>
 <body class="tool"><header><h1>柱镜光栅印样台</h1><div class="actions"><button id="print">下载印样 PNG</button><button id="proof">下载观察 PNG</button><button id="report">下载校样报告</button></div></header><main><section><h2>对位与串扰</h2><label>预期观察视图 <select id="observer"></select></label><label>额外观察位相 <input type="range" id="shift" min="-.5" max=".5" step=".01" value="0"> <span id="offset-value">0.00</span></label><dl><dt>每柱印刷节距</dt><dd id="pitch">—</dd><dt>平均观察光窗</dt><dd id="light">—</dd><dt>其他视角串扰</dt><dd id="loss">—</dd></dl><div id="shares" class="scroll"></div><div class="actions"><button id="sample" type="button">打开演示</button><button id="compute" type="button">重新计算</button></div>
 <label class="import">导入项目 <input id="upload" type="file" accept=".json,application/json"></label>
 <details class="controls"><summary>编辑项目 JSON</summary><textarea id="source" aria-label="项目 JSON" spellcheck="false"></textarea></details>
-<output id="status" aria-live="polite"></output></section><div class="viewer"><div class="actions"><label>预览图层 <select id="layer"><option value="proof">观察校样</option><option value="print">交错印样</option><option value="aperture">观察光窗</option></select></label></div><figure><img id="preview" alt="柱镜印样预览"><figcaption id="caption"></figcaption></figure></div></main></body>
+<output id="status" aria-live="polite"></output></section><div class="viewer"><div class="actions"><label>预览图层 <select id="layer"><option value="proof">观察校样</option><option value="print">交错印样</option><option value="aperture">观察光窗</option></select></label></div><figure><img id="preview" alt="柱镜印样预览"><figcaption id="caption"></figcaption></figure></div></main>
+<section class="calib" id="calibration" aria-labelledby="calib-title">
+<h2 id="calib-title">实测响应校准 · 新供应商柱镜</h2>
+<p class="calib-intro">工单按相对名义观察位的连续柱周期分段，每段单位面积透过率 τₖ∈[0,1] 未知。试条以准确亮带相位区间、已知线性反射亮度、测窗像素位置和实测误差给出线性约束；相位按片材与测窗在像素内的实际覆盖面积积分，跨柱接缝沿同一连续坐标延续。拟合试条求可行范围，独立留出试条核对并保留满足全部实测的响应，再传播到同规格印样。实际送印图仍由原稿物理视条决定，校准只影响观察校样。</p>
+<div class="actions">
+<button id="calib-sample" type="button">载入校准工单样例</button>
+<button id="calib-run" type="button">运行校准分析</button>
+<button id="calib-leaveout" type="button">留一实验：去掉左侧单侧试条</button>
+<label class="import">导入校准 JSON <input id="calib-upload" type="file" accept=".json,application/json"></label>
+<button id="calib-download" type="button" disabled>下载校准报告 JSON</button>
+</div>
+<output id="calib-status" aria-live="polite"></output>
+<div id="calib-verdict" class="verdict" data-level="info"></div>
+<details class="controls"><summary>编辑校准工单 JSON</summary><textarea id="calib-source" aria-label="校准工单 JSON" spellcheck="false"></textarea></details>
+<div class="calib-grid">
+<div class="calib-col">
+<h3>分段响应可行范围</h3>
+<div id="calib-segments" class="scroll"></div>
+<h3>试条实测核对（系数为连续坐标面积权重）</h3>
+<div id="calib-measurements" class="scroll"></div>
+</div>
+<div class="calib-col calib-results">
+<h3>同规格印样的观察贡献与交付判定</h3>
+<div id="calib-proofs" class="proof-cards"></div>
+</div>
+</div>
+</section>
+</body>
 </html>
