@@ -73,7 +73,68 @@
       "id": "internal/lens/proof.go",
       "path": "internal/lens/proof.go",
       "symbols": [
-        "proofRow"
+        "proofRow",
+        "ObservePrint"
+      ]
+    },
+    {
+      "id": "internal/split/geometry.go",
+      "path": "internal/split/geometry.go",
+      "symbols": [
+        "boundary",
+        "columnAt",
+        "seamCheck"
+      ]
+    },
+    {
+      "id": "internal/split/plan.go",
+      "path": "internal/split/plan.go",
+      "symbols": [
+        "ValidateRequest",
+        "NormalizedCandidates",
+        "BuildPlan",
+        "chooseSequence"
+      ]
+    },
+    {
+      "id": "internal/split/process.go",
+      "path": "internal/split/process.go",
+      "symbols": [
+        "Process"
+      ]
+    },
+    {
+      "id": "internal/split/assembly.go",
+      "path": "internal/split/assembly.go",
+      "symbols": [
+        "Assemble",
+        "findGaps",
+        "findOverlaps"
+      ]
+    },
+    {
+      "id": "internal/split/demo.go",
+      "path": "internal/split/demo.go",
+      "symbols": [
+        "DemoViews",
+        "DemoRequest",
+        "RunDemo",
+        "AssertDemoRun"
+      ]
+    },
+    {
+      "id": "internal/split/artifacts.go",
+      "path": "internal/split/artifacts.go",
+      "symbols": [
+        "WriteDemo",
+        "verifyWrittenSplitFiles"
+      ]
+    },
+    {
+      "id": "cmd/splitverify/main.go",
+      "path": "cmd/splitverify/main.go",
+      "symbols": [
+        "main"
       ]
     }
   ],
@@ -173,6 +234,32 @@
         "internal/lens/layout.go",
         "internal/lens/process.go"
       ]
+    },
+    {
+      "id": "split",
+      "name": "大幅宽图分幅、公差柱镜与实贴复校",
+      "entry": "打开 /split.html，或 POST /api/lenticular-press/split",
+      "success": "最少印张候选集、公差端点位于同一完整柱镜、含出血宽度合法、零偏移分幅像素复原整图、露底与压盖记录及柱镜校样正确",
+      "failure": "候选刚越柱边、出血使方案超宽、实贴偏移露底或重叠表层顺序错误",
+      "verification": "./build/workbench -check split",
+      "steps": [
+        "internal/split/geometry.go (seamCheck)",
+        "internal/split/plan.go (BuildPlan, chooseSequence)",
+        "internal/split/process.go (Process)",
+        "internal/split/assembly.go (Assemble)",
+        "internal/lens/proof.go (ObservePrint)",
+        "cmd/splitverify/main.go"
+      ],
+      "module_ids": [
+        "internal/split/geometry.go",
+        "internal/split/plan.go",
+        "internal/split/process.go",
+        "internal/split/assembly.go",
+        "internal/split/demo.go",
+        "internal/split/artifacts.go",
+        "internal/lens/proof.go",
+        "cmd/splitverify/main.go"
+      ]
     }
   ],
   "complexity": {
@@ -180,7 +267,11 @@
       "physical_coordinate_grid",
       "analytical_area_coverage",
       "linear_light_blending",
-      "physical_export"
+      "physical_export",
+      "continuous_noninteger_lenticular_columns",
+      "minimum_sheet_candidate_selection",
+      "global_phase_preserving_crop",
+      "measured_offset_layer_compositing"
     ]
   }
 }

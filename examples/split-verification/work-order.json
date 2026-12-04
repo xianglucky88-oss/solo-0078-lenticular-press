@@ -1,0 +1,275 @@
+{
+  "full_width": 360,
+  "full_height": 96,
+  "max_sheet_width": 150,
+  "bleed": 7,
+  "base_color": "#F2E8D5",
+  "paper_rgb": [
+    242,
+    232,
+    213
+  ],
+  "pitch": 6.185567010309279,
+  "lens_phase": 0,
+  "tie_break": "印张数量最少；同数时按左至右候选序号字典序选择",
+  "selected_candidate_indices": [
+    0,
+    4
+  ],
+  "selected_cuts": [
+    {
+      "candidate_index": 0,
+      "id": "C0",
+      "x": 96,
+      "tolerance": 1,
+      "tolerance_low": 95,
+      "tolerance_high": 97,
+      "column": {
+        "index": 15,
+        "left": 92.78350515463917,
+        "right": 98.96907216494846,
+        "pitch": 6.185567010309279,
+        "phase": 0
+      }
+    },
+    {
+      "candidate_index": 4,
+      "id": "C4",
+      "x": 232,
+      "tolerance": 1,
+      "tolerance_low": 231,
+      "tolerance_high": 233,
+      "column": {
+        "index": 37,
+        "left": 228.8659793814433,
+        "right": 235.0515463917526,
+        "pitch": 6.185567010309279,
+        "phase": 0
+      }
+    }
+  ],
+  "sheet_count": 3,
+  "candidates": [
+    {
+      "index": 0,
+      "id": "C0",
+      "x": 96,
+      "tolerance": 1,
+      "seam_valid": true,
+      "column": {
+        "index": 15,
+        "left": 92.78350515463917,
+        "right": 98.96907216494846,
+        "pitch": 6.185567010309279,
+        "phase": 0
+      },
+      "tolerance_low": 95,
+      "tolerance_high": 97,
+      "low_column": 15,
+      "high_column": 15,
+      "first_sheet_width": 103,
+      "first_sheet_fits": true,
+      "last_sheet_width": 271,
+      "last_sheet_fits": false
+    },
+    {
+      "index": 1,
+      "id": "C1",
+      "x": 98,
+      "tolerance": 1,
+      "seam_valid": false,
+      "column": {
+        "index": 15,
+        "left": 92.78350515463917,
+        "right": 98.96907216494846,
+        "pitch": 6.185567010309279,
+        "phase": 0
+      },
+      "tolerance_low": 97,
+      "tolerance_high": 99,
+      "low_column": 15,
+      "high_column": 16,
+      "crossed_boundary": 98.96907216494846,
+      "crossing_by": 0.03092783505154273,
+      "first_sheet_width": 105,
+      "first_sheet_fits": true,
+      "last_sheet_width": 269,
+      "last_sheet_fits": false,
+      "reason": "上公差端点 x=99 越过柱边 98.969072（柱边 x=98.969072，越界 0.030928 像素）"
+    },
+    {
+      "index": 2,
+      "id": "C2",
+      "x": 100,
+      "tolerance": 1,
+      "seam_valid": true,
+      "column": {
+        "index": 16,
+        "left": 98.96907216494846,
+        "right": 105.15463917525774,
+        "pitch": 6.185567010309279,
+        "phase": 0
+      },
+      "tolerance_low": 99,
+      "tolerance_high": 101,
+      "low_column": 16,
+      "high_column": 16,
+      "first_sheet_width": 107,
+      "first_sheet_fits": true,
+      "last_sheet_width": 267,
+      "last_sheet_fits": false
+    },
+    {
+      "index": 3,
+      "id": "C3",
+      "x": 144,
+      "tolerance": 1,
+      "seam_valid": true,
+      "column": {
+        "index": 23,
+        "left": 142.2680412371134,
+        "right": 148.4536082474227,
+        "pitch": 6.185567010309279,
+        "phase": 0
+      },
+      "tolerance_low": 143,
+      "tolerance_high": 145,
+      "low_column": 23,
+      "high_column": 23,
+      "first_sheet_width": 151,
+      "first_sheet_fits": false,
+      "last_sheet_width": 223,
+      "last_sheet_fits": false
+    },
+    {
+      "index": 4,
+      "id": "C4",
+      "x": 232,
+      "tolerance": 1,
+      "seam_valid": true,
+      "column": {
+        "index": 37,
+        "left": 228.8659793814433,
+        "right": 235.0515463917526,
+        "pitch": 6.185567010309279,
+        "phase": 0
+      },
+      "tolerance_low": 231,
+      "tolerance_high": 233,
+      "low_column": 37,
+      "high_column": 37,
+      "first_sheet_width": 239,
+      "first_sheet_fits": false,
+      "last_sheet_width": 135,
+      "last_sheet_fits": true
+    },
+    {
+      "index": 5,
+      "id": "C5",
+      "x": 233,
+      "tolerance": 1,
+      "seam_valid": true,
+      "column": {
+        "index": 37,
+        "left": 228.8659793814433,
+        "right": 235.0515463917526,
+        "pitch": 6.185567010309279,
+        "phase": 0
+      },
+      "tolerance_low": 232,
+      "tolerance_high": 234,
+      "low_column": 37,
+      "high_column": 37,
+      "first_sheet_width": 240,
+      "first_sheet_fits": false,
+      "last_sheet_width": 134,
+      "last_sheet_fits": true
+    },
+    {
+      "index": 6,
+      "id": "C6",
+      "x": 238,
+      "tolerance": 1,
+      "seam_valid": true,
+      "column": {
+        "index": 38,
+        "left": 235.0515463917526,
+        "right": 241.23711340206185,
+        "pitch": 6.185567010309279,
+        "phase": 0
+      },
+      "tolerance_low": 237,
+      "tolerance_high": 239,
+      "low_column": 38,
+      "high_column": 38,
+      "first_sheet_width": 245,
+      "first_sheet_fits": false,
+      "last_sheet_width": 129,
+      "last_sheet_fits": true
+    }
+  ],
+  "stack_order": [
+    "sheet-1",
+    "sheet-2",
+    "sheet-3"
+  ],
+  "sheets": [
+    {
+      "id": "sheet-1",
+      "index": 0,
+      "source_x": 0,
+      "source_right": 103,
+      "source_width": 103,
+      "body_x": 0,
+      "body_width": 96,
+      "left_cut_local": 0,
+      "right_cut_local": 96,
+      "has_left_seam": false,
+      "has_right_seam": true,
+      "nominal_placement_x": 0,
+      "z": 0,
+      "global_phase": 0,
+      "source_left_phase": 0,
+      "body_left_phase": 0,
+      "file": "sheet-1.png"
+    },
+    {
+      "id": "sheet-2",
+      "index": 1,
+      "source_x": 89,
+      "source_right": 239,
+      "source_width": 150,
+      "body_x": 96,
+      "body_width": 136,
+      "left_cut_local": 7,
+      "right_cut_local": 143,
+      "has_left_seam": true,
+      "has_right_seam": true,
+      "nominal_placement_x": 96,
+      "z": 1,
+      "global_phase": 0,
+      "source_left_phase": 14.388333333333334,
+      "body_left_phase": 15.52,
+      "file": "sheet-2.png"
+    },
+    {
+      "id": "sheet-3",
+      "index": 2,
+      "source_x": 225,
+      "source_right": 360,
+      "source_width": 135,
+      "body_x": 232,
+      "body_width": 128,
+      "left_cut_local": 7,
+      "right_cut_local": 135,
+      "has_left_seam": true,
+      "has_right_seam": false,
+      "nominal_placement_x": 232,
+      "z": 2,
+      "global_phase": 0,
+      "source_left_phase": 36.375,
+      "body_left_phase": 37.50666666666667,
+      "file": "sheet-3.png"
+    }
+  ]
+}

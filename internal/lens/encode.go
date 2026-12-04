@@ -14,3 +14,7 @@ func encode(img image.Image) ([]byte, error) {
 	}
 	return data.Bytes(), nil
 }
+
+// EncodePNG encodes an image with the same deterministic encoder as the main
+// lenticular workflow.
+func EncodePNG(img image.Image) ([]byte, error) { return encode(img) }

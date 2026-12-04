@@ -92,5 +92,6 @@ func checks() map[string]webkit.Check {
 			in.LPI = 400
 			return p.Call("POST", endpoint, in, nil, 422)
 		},
+		"split": splitWorkflowCheck,
 	}
 }

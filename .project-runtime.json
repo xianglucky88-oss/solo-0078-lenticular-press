@@ -10,7 +10,7 @@
     ".js"
   ],
   "testing": "deferred",
-  "build_command": "mkdir -p build && CGO_ENABLED=0 go build -o build/workbench ./cmd/workbench",
+  "build_command": "mkdir -p build && CGO_ENABLED=0 go build -o build/workbench ./cmd/workbench && CGO_ENABLED=0 go build -o build/splitverify ./cmd/splitverify",
   "start_command": "./build/workbench -addr 127.0.0.1:8080",
   "default_port": 8080,
   "workflow_checks": [
@@ -33,6 +33,10 @@
     {
       "workflow_id": "invalid",
       "command": "./build/workbench -check invalid"
+    },
+    {
+      "workflow_id": "split",
+      "command": "./build/workbench -check split"
     }
   ]
 }

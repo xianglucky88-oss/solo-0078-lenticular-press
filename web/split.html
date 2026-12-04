@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>大幅分幅与柱镜复校台</title>
+<link rel="stylesheet" href="/css/core.css">
+<link rel="stylesheet" href="/css/workbench.css">
+<script type="module" src="/js/split.js"></script>
+</head>
+<body class="tool split-page">
+<header>
+  <h1>大幅变图分幅 · 柱镜复校台</h1>
+  <div class="actions">
+    <a class="nav-link" href="/">返回印样台</a>
+    <button id="download-workorder" type="button">下载工单 JSON</button>
+    <button id="download-report" type="button">下载完整报告</button>
+  </div>
+</header>
+<main>
+  <section>
+    <h2>分幅工单</h2>
+    <p class="hint">输入整幅原图 Base64、印机最大像素宽、两侧出血、候选裁缝与每条公差。样例使用 600/97 DPI/LPI 的非整数柱距和红/绿/蓝三色编号视图。</p>
+    <div class="actions">
+      <button id="sample" type="button">载入确定性核对样例</button>
+      <button id="compute" type="button">计算分幅与校样</button>
+      <label class="import">导入工单 <input id="upload" type="file" accept=".json,application/json"></label>
+    </div>
+    <details class="controls" open>
+      <summary>工单 JSON（可录入实际贴片偏移）</summary>
+      <textarea id="source" aria-label="分幅工单 JSON" spellcheck="false"></textarea>
+    </details>
+    <div class="placement-editor">
+      <label>印片
+        <select id="placement-sheet"></select>
+      </label>
+      <label>实际水平整数偏移 <input id="placement-offset" type="number" step="1" value="0"></label>
+      <div class="actions">
+        <button id="add-placement" type="button">录入/替换偏移并复算</button>
+        <button id="clear-placements" type="button">清除偏移（零相位复装）</button>
+        <button id="demo-gap" type="button">演示：露底记录</button>
+        <button id="demo-overlap" type="button">演示：压盖记录</button>
+      </div>
+    </div>
+    <output id="status" aria-live="polite"></output>
+    <dl id="summary">
+      <dt>整幅尺寸</dt><dd id="full-size">—</dd>
+      <dt>非整数柱距</dt><dd id="pitch">—</dd>
+      <dt>选定候选序号</dt><dd id="selected">—</dd>
+      <dt>印张数量</dt><dd id="sheet-count">—</dd>
+      <dt>纸底颜色</dt><dd id="paper">—</dd>
+    </dl>
+    <h3>候选裁缝核对</h3>
+    <div id="candidates" class="scroll"></div>
+    <h3>分幅文件与相位</h3>
+    <div id="sheets" class="scroll"></div>
+    <h3>实贴诊断</h3>
+    <div id="diagnostics" class="scroll"></div>
+  </section>
+  <div class="viewer">
+    <div class="actions">
+      <label>预览图层
+        <select id="layer">
+          <option value="proof">整块柱镜观察校样</option>
+          <option value="assembly">实物层复装图</option>
+        </select>
+      </label>
+      <button id="download-preview" type="button">下载当前预览 PNG</button>
+    </div>
+    <figure>
+      <img id="preview" alt="分幅复校预览">
+      <figcaption id="caption">载入样例后显示</figcaption>
+    </figure>
+    <div class="legend">
+      <p><strong>核对要点：</strong>C1 的公差端点 x=99 仅越过柱边 98.969072 约 0.0309 像素；C3 正文宽 144 可放入 150，但加 7px 出血后送印宽 151；sheet-3 偏移 +2 露出 2px 纸底，偏移 −2 形成 2px 重叠并由工单顺序中的 sheet-3 表层覆盖。</p>
+    </div>
+  </div>
+</main>
+</body>
+</html>

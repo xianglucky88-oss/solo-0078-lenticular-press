@@ -12,6 +12,11 @@ type Routes struct {
 	Sample    func() any
 	Work      http.HandlerFunc
 	Checks    map[string]Check
+
+	SplitPath      string
+	SplitBodyLimit int64
+	SplitSample    func() any
+	SplitWork      http.HandlerFunc
 }
 
 func makeHandler(routes Routes) http.Handler {
@@ -24,5 +29,14 @@ func makeHandler(routes Routes) http.Handler {
 		r.Body = http.MaxBytesReader(w, r.Body, routes.BodyLimit)
 		routes.Work(w, r)
 	})
+	if routes.SplitPath != "" {
+		mux.HandleFunc("GET "+routes.SplitPath+"/sample", func(w http.ResponseWriter, r *http.Request) {
+			JSON(w, http.StatusOK, routes.SplitSample())
+		})
+		mux.HandleFunc("POST "+routes.SplitPath, func(w http.ResponseWriter, r *http.Request) {
+			r.Body = http.MaxBytesReader(w, r.Body, routes.SplitBodyLimit)
+			routes.SplitWork(w, r)
+		})
+	}
 	return securityHeaders(mux)
 }

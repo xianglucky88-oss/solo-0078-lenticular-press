@@ -21,3 +21,8 @@ func physicalPrint(png []byte, dpi float64) []byte {
 	result = append(result, chunk[:]...)
 	return append(result, png[position:]...)
 }
+
+// WithPhysicalDPI inserts a PNG pHYs chunk for the requested print density.
+func WithPhysicalDPI(pngData []byte, dpi float64) []byte {
+	return physicalPrint(pngData, dpi)
+}
