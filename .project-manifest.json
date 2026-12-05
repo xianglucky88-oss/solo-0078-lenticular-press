@@ -33,6 +33,14 @@
       ]
     },
     {
+      "id": "internal/lens/integrate.go",
+      "path": "internal/lens/integrate.go",
+      "symbols": [
+        "integrateWindow",
+        "crossY"
+      ]
+    },
+    {
       "id": "internal/lens/interlace.go",
       "path": "internal/lens/interlace.go",
       "symbols": [
@@ -73,7 +81,19 @@
       "id": "internal/lens/proof.go",
       "path": "internal/lens/proof.go",
       "symbols": [
-        "proofRow"
+        "proofRow",
+        "scratchedProofRow",
+        "remainingRow"
+      ]
+    },
+    {
+      "id": "internal/lens/scratch.go",
+      "path": "internal/lens/scratch.go",
+      "symbols": [
+        "validateScratches",
+        "prepareScratches",
+        "attenuate",
+        "windowPieces"
       ]
     }
   ],
@@ -171,6 +191,29 @@
       "module_ids": [
         "internal/lens/images.go",
         "internal/lens/layout.go",
+        "internal/lens/process.go"
+      ]
+    },
+    {
+      "id": "scratch",
+      "name": "复核划痕柱镜装配",
+      "entry": "导入带划痕资料的项目并对比未装划痕的同印样",
+      "success": "划痕只衰减落入其范围的观察窗，重叠独立衰减，未测区给区间",
+      "failure": "衰减看不到的视条、把剩余光归一成无遮挡或给未测区定值都属错误",
+      "verification": "./build/workbench -check scratch",
+      "steps": [
+        "internal/lens/scratch.go (validateScratches)",
+        "internal/lens/scratch.go (prepareScratches)",
+        "internal/lens/scratch.go (attenuate)",
+        "internal/lens/integrate.go (integrateWindow)",
+        "internal/lens/proof.go (scratchedProofRow)",
+        "internal/lens/metrics.go (metrics)"
+      ],
+      "module_ids": [
+        "internal/lens/scratch.go",
+        "internal/lens/integrate.go",
+        "internal/lens/proof.go",
+        "internal/lens/metrics.go",
         "internal/lens/process.go"
       ]
     }

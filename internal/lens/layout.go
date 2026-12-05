@@ -26,5 +26,5 @@ func validate(in Input) error {
 		}
 		names[name] = true
 	}
-	return nil
+	return validateScratches(in.Scratches)
 }

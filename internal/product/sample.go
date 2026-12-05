@@ -11,6 +11,17 @@ import (
 
 func sample() lens.Input {
 	input := lens.Input{DPI: 600, LPI: 100, Slant: 7, Phase: .12, Observer: 0}
+	// 演示用划痕：毫米坐标基于 280×176 像素、600 DPI 的成品片材（11.86×7.45 mm）。
+	// 斜划痕与横划痕在中部相交，重叠处各自独立衰减；斜划痕下段超出已测范围，
+	// 未测区只能按 range 给透光范围。
+	input.Scratches = &lens.Scratches{
+		Items: []lens.ScratchItem{
+			{Polygon: [][]float64{{2, 0}, {3.1, 0}, {6, 7.4507}, {4.9, 7.4507}}, Transmission: .45},
+			{Polygon: [][]float64{{0, 2.6}, {11.8534, 1.8}, {11.8534, 2.6}, {0, 3.4}}, Transmission: .7},
+		},
+		Measured: [][][]float64{{{-.5, -.5}, {12.4, -.5}, {12.4, 6}, {-.5, 6}}},
+		Range:    &[2]float64{0, 1},
+	}
 	shades := []color.NRGBA{{R: 229, G: 126, B: 61, A: 255}, {R: 104, G: 216, B: 161, A: 255}, {R: 121, G: 166, B: 255, A: 255}}
 	names := []string{"左视", "中视", "右视"}
 	for i, ink := range shades {

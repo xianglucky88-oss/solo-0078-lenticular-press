@@ -33,6 +33,10 @@
     {
       "workflow_id": "invalid",
       "command": "./build/workbench -check invalid"
+    },
+    {
+      "workflow_id": "scratch",
+      "command": "./build/workbench -check scratch"
     }
   ]
 }
